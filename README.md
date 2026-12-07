@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LandGuide — frontend
 
-## Getting Started
+The web app for [LandGuide](https://github.com/keteone-dv/LandGuide): look up a land plot in Georgia by its cadastral code, see its zoning and building coefficients, and ask legal questions answered from the real zoning regulation with a cited source.
 
-First, run the development server:
+🔗 **Live:** [landguide-frontend.vercel.app](https://landguide-frontend.vercel.app) · **Backend (LangGraph agents, FastAPI):** [LandGuide](https://github.com/keteone-dv/LandGuide)
+
+The interface is in Georgian.
+
+## Pages
+
+| Route | What it does |
+|---|---|
+| `/` | Landing page: what LandGuide does, how it works, plans |
+| `/demo` | Enter a 10-digit cadastral code and choose the Regular or Pro plan; shows plot data, or zoning and K1/K2/K3 coefficients for Pro |
+| `/demo/chat?code=…` | Legal Q&A about the plot. Each answer shows its source clause from the regulation and a fixed advisory notice |
+
+## How it talks to the backend
+
+`lib/api.ts` sends one `POST /api/query` request with the cadastral code, the plan and an optional question. The backend's agents do the lookup, the calculations and the grounded legal answer; the frontend only renders the result.
+
+## Tech stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · lucide-react · deployed on Vercel
+
+## Run locally
+
+Start the [backend](https://github.com/keteone-dv/LandGuide) first, then:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The app calls `http://127.0.0.1:8000` by default. To point it at another backend, set:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+NEXT_PUBLIC_API_URL=https://your-backend-url
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Final project of EduCity's 3-month programming course, by [Ketevan Davitadze](https://www.linkedin.com/in/ketevan-davitadze-8507a2330).

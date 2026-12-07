@@ -42,5 +42,17 @@ export async function queryPlot(
     throw new Error(`Plot query failed: ${response.status} ${response.statusText}`);
   }
 
-  return response.json() as Promise<QueryPlotResponse>;
+  const data = (await response.json()) as QueryPlotResponse;
+
+  // The backend returns every cited clause as a list (`citations`), while the
+  // UI shows a single `citation` string. Older backend versions sent
+  // `citation` directly, so both shapes are handled here in one place.
+  const rag = data.rag_final_answer as
+    | (RagFinalAnswer & { citations?: string[] })
+    | null;
+  if (rag && Array.isArray(rag.citations)) {
+    rag.citation = rag.citations.length > 0 ? rag.citations.join(", ") : null;
+  }
+
+  return data;
 }
